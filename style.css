@@ -1,0 +1,290 @@
+/* ==========================================================================
+   1. Core Reset & Variables
+   ========================================================================== */
+:root {
+  --bg-gradient: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+  --card-bg: rgba(23, 42, 69, 0.7);
+  --card-border: rgba(100, 255, 218, 0.1);
+  --text-main: #ccd6f6;
+  --text-muted: #8892b0;
+  --accent-color: #64ffda;
+  --accent-glow: rgba(100, 255, 218, 0.2);
+  --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column; /* Stacks the heading, nav, and sections vertically */
+  align-items: center;    /* Centers everything on the screen nicely */
+}
+
+nav ul {
+  display: flex;          /* Makes the list go horizontal instead of a vertical bullet list */
+  gap: 20px;              /* Puts clean spacing between each link */
+  list-style: none;       /* Removes the default bullet points */
+  padding: 0;
+}
+  #bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -100; /* Pushes the video behind your text and elements */
+  object-fit: cover; /* Ensures the video doesn't get squished or distorted */
+}
+
+
+/* ==========================================================================
+   2. Main Layout Container
+   ========================================================================== */
+main, .container {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 1s ease-out forwards;
+  /* 1. Center the entire navigation menu */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+nav ul {
+  list-style: none; /* Removes the default bullet points */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 30px; /* Spaced out horizontally. Change to 'flex-direction: column;' if you want them stacked vertically */
+}
+
+/* 2. Style the links */
+nav ul li a {
+  text-decoration: none;
+  color: #00FF66; /* Matching your bright green text */
+  font-family: sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+
+}
+
+/* Triggers animation on hover */
+nav ul li a:hover {
+  color: #ffffff; /* Gently shifts text color to white on hover */
+}
+
+nav ul li a:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+
+/* Header Animation */
+h1 {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  letter-spacing: 1px;
+  position: relative;
+  animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background-color: var(--accent-color);
+  margin: 0.5rem auto 0;
+  box-shadow: 0 0 10px var(--accent-color);
+}
+
+/* ==========================================================================
+   3. Card Sections (About, Course, History, etc.)
+   ========================================================================== */
+section, .section-box {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+ 
+ /* Initial state for entry animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUpIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered animation delays for smooth sequential entry */
+section:nth-of-type(1) { animation-delay: 0.2s; }
+section:nth-of-type(2) { animation-delay: 0.4s; }
+section:nth-of-type(3) { animation-delay: 0.6s; }
+section:nth-of-type(4) { animation-delay: 0.8s; }
+
+/* Interactive Hover Animation */
+section:hover {
+  transform: translateY(-5px);
+  border-color: rgba(100, 255, 218, 0.4);
+  box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.9), 0 0 15px var(--accent-glow);
+
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Little accent dot next to headings */
+h2::before {
+  content: '▹';
+  color: var(--accent-color);
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   4. Component Specific Styling
+   ========================================================================== */
+
+.bio-container{
+  display:flex;
+  align-items:center;
+  gap:20px
+}
+.profile-img{
+  border: radius 50%;
+  width:150px;
+height:150px;
+object-fit:cover;
+border:3px solid #3498db;
+}
+/* Video Wrapper (Fixes the broken video look) */
+.video-container {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  background: #020c1b;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem;
+}
+.telegraph-img{
+max-width:100%;
+height:auto;
+border:1px solid #ddd;
+border-radius:5px;
+}
+/* Links / Resources */
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+a:hover {
+  color: #fff;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Footer Styling */
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(100, 255, 218, 0.1);
+  padding-top: 1.5rem;
+}
+
+/* ==========================================================================
+   5. Keyframe Animations
+   ========================================================================== */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(100, 255, 218, 0.4);
+  }
+}
